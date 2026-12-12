@@ -71,3 +71,11 @@ As telas **nunca** acessam o armazenamento diretamente: chamam os repositórios,
 - Sem conexão, um aviso orienta o usuário. Não há sincronização offline de operações.
 
 Teste com `npm run build && npm run preview` (o service worker não roda no `npm run dev`).
+
+## Deploy na Netlify
+
+O arquivo `netlify.toml` já tem tudo configurado (build, rotas e cache do service worker).
+
+1. Em app.netlify.com: **Add new site → Import an existing project → GitHub** e escolha `fernand-fsc/lavagest`.
+2. Mantenha as configurações detectadas (build `npm run build`, pasta `dist`) e clique em **Deploy**.
+3. Cada novo push na `main` publica automaticamente.
