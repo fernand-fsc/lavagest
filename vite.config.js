@@ -3,7 +3,12 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Caminho onde o app é publicado. Padrão "/" (local e Netlify).
+// No GitHub Pages o workflow define BASE_PATH=/lavagest/
+const base = process.env.BASE_PATH || '/'
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -19,8 +24,9 @@ export default defineConfig({
         background_color: '#f5f7f6',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
-        scope: '/',
+        id: base,
+        start_url: base,
+        scope: base,
         icons: [
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
           { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -31,7 +37,7 @@ export default defineConfig({
         // Arquivos estáticos do build (JS, CSS, HTML, ícones, fontes) ficam em pré-cache:
         // o app abre mesmo sem conexão. Nenhum dado de negócio é sincronizado offline.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
-        navigateFallback: '/index.html',
+        navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {

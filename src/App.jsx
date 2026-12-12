@@ -16,7 +16,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
           <Routes>
             <Route element={<AppLayout />}>
               <Route index element={guard(PERMISSOES.DASHBOARD_VER, <Dashboard />)} />

@@ -79,3 +79,13 @@ O arquivo `netlify.toml` já tem tudo configurado (build, rotas e cache do servi
 1. Em app.netlify.com: **Add new site → Import an existing project → GitHub** e escolha `fernand-fsc/lavagest`.
 2. Mantenha as configurações detectadas (build `npm run build`, pasta `dist`) e clique em **Deploy**.
 3. Cada novo push na `main` publica automaticamente.
+
+## Deploy no GitHub Pages
+
+O workflow `.github/workflows/deploy-pages.yml` publica automaticamente a cada push na `main`, em
+`https://fernand-fsc.github.io/lavagest/`.
+
+Configuração única no GitHub:
+1. O repositório precisa ser **público** (plano gratuito): **Settings → General → Danger Zone → Change visibility**.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Em **Actions**, rode novamente o workflow "Deploy GitHub Pages" (ou faça um novo push).
